@@ -12,7 +12,7 @@ def evaluate_model(model, X_test: np.ndarray, y_test: np.ndarray, model_version:
     
     #Measure inference latency
     start_time = time.perf_counter()
-    y_probs= model.predict_proba(X_test)
+    y_probs= model.predict_proba(X_test)[:,1]
     elapsed_ms= (time.perf_counter() - start_time) * 1000
     avg_latency_ms = elapsed_ms / len(X_test)
 
