@@ -4,7 +4,7 @@ import numpy as np
 from pydantic import BaseModel, Field, field_validator
 
 #Defined columns (input features)
-FEATURE_COLOUMNS= ['age, income', 'credit_score', 'loan_amount']
+FEATURE_COLOUMNS= ['age', 'income', 'credit_score', 'loan_amount']
 
 class ModelInput(BaseModel):
     request_id: str = Field(..., min_length= 3, max_length= 64)
@@ -25,7 +25,7 @@ class ModelInput(BaseModel):
     def to_feature_array(self) -> np.ndarray:
         payload = self.model_dump()
         ordered = [payload[col] for col in FEATURE_COLOUMNS]
-        return np.array([ordered], dtype= np.flot32)
+        return np.array([ordered], dtype= np.float32)
 
 class ModelOutput(BaseModel):
     request_id: str
@@ -42,8 +42,8 @@ def run_safe_inference(model, raw_payload: dict) -> ModelOutput:
     prob = float(model.predict_proba(X)[0][1])
 
     #Output form : convert raw probability into expected (buisness) format
-    tier = 'HIGH' if prob >= 0.7 else tier = 'MEDIUM' if prob >=0.3 else 'LOW'
-    return ModelInput(
+    tier = 'HIGH' if prob >= 0.7 else 'MEDIUM' if prob >=0.3 else 'LOW'
+    return ModelOutput(
         request_id = validated_input.request_id,
         probability = round(prob,4),
         risk_tier=tier,
