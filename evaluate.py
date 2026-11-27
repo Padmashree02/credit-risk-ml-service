@@ -36,7 +36,7 @@ def evaluate_model(model, X_test: np.ndarray, y_test: np.ndarray, model_version:
     if metrics['roc_auc'] < MIN_ROC_AUC:
         failures.append(f'ROC-AUC {metrics['roc_auc']} < threshold {MIN_ROC_AUC}')
     if metrics['avg_latency_ms'] > MAX_AVG_LATENCY_MS:
-        failures.append(f'Latency {metrics['avg_latency_ms']} < threshold {MAX_AVG_LATENCY_MS}ms')
+        failures.append(f'Latency {metrics['avg_latency_ms']}ms > threshold {MAX_AVG_LATENCY_MS}ms')
 
     metrics['passed_quality_gate'] = len(failures) == 0
     metrics['gate_failures'] = failures
