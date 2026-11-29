@@ -2,6 +2,9 @@ from contextlib import asynccontextmanager
 import logging
 from fastapi import FastAPI, HTTPException
 from schemas import ModelInput, ModelOutput, run_safe_inference
+import os
+
+MODEL_VERSION = os.getenv("MODEL_VERSION","v1.0.0")
 
 logging.basicConfig(level=logging.INFO)
 logger =logging.getLogger('ml-service')
