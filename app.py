@@ -5,6 +5,7 @@ from schemas import ModelInput, ModelOutput, run_safe_inference
 import os
 import time
 from monitoring import METRICS, check_data_drift, log_prediction_event
+import joblib
 
 MODEL_VERSION = os.getenv("MODEL_VERSION","v1.0.0")
 
@@ -14,6 +15,7 @@ logger =logging.getLogger('ml-service')
 #To hold the loaded models into dictionary form
 ml_artifacts={}
 
+#For testing purpose- to load dummy model
 class FallbackDummyModel:
     def predict_proba(self, X):
         return [[0.2,0.8]]
@@ -22,7 +24,7 @@ class FallbackDummyModel:
 async def lifespan(app: FastAPI):
     #Server starts
     logger.info('Loading Ml model artifacts into memory')
-    ml_artifacts['model']=FallbackDummyModel()
+    ml_artifacts['model']=joblib.load('credit_model.joblib')
     yield
     #Server stopped
     ml_artifacts.clear()

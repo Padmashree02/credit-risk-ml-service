@@ -20,8 +20,8 @@ def test_predit_valid_request():
         res=client.post('/predict',json=payload)
         assert res.status_code==200
         body=res.json()
-        assert body['risk_tier']=='HIGH'
-        assert body['probability']==0.8
+        assert body['risk_tier'] in ['LOW','MEDIUM','HIGH']
+        assert 0.0 <= body['probability'] <= 1.0
 
 def test_predict_rejects_invalid_input():
     with TestClient(app) as client:

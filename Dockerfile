@@ -8,7 +8,7 @@ WORKDIR /app
 COPY requirements.txt . 
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY schemas.py evaluate.py app.py ./
+COPY schemas.py evaluate.py monitoring.py app.py credit_model.joblib ./
 
 RUN useradd -m appuser
 USER appuser
