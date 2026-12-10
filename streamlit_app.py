@@ -55,7 +55,7 @@ st.markdown(
 )
 
 st.markdown(
-    "<h1 style='text-align: center; font-size: clamp(1.45rem, 5.2vw, 2.25rem); font-weight: 800; line-height: 1.25; margin-bottom: 0.5rem;'>🏦 <u>Credit Risk Scoring & Decision Co-Pilot</u></h1>",
+    "<h1 style='text-align: center; font-size: clamp(1.45rem, 5.2vw, 2.0rem); font-weight: 700; line-height: 1.25; margin-bottom: 0.5rem;'>🏦 Credit Risk Scoring & Decision Co-Pilot</h1>",
     unsafe_allow_html=True,
 )
 st.info("🛡️ **Validated Decision Support** | Powered by Random Forest ('v1.0.0') :  "
