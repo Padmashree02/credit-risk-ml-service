@@ -54,7 +54,10 @@ st.markdown(
     unsafe_allow_html=True
 )
 
-st.markdown("<h2 style='white-space: nowrap; margin-bottom: 0.2rem;'>🏦 Credit Risk Scoring & Decision Co-Pilot</h2>", unsafe_allow_html= True)
+st.markdown(
+    "<h2 style='text-align: center; font-size: clamp(1.1rem, 4.2vw, 1.75rem); margin-bottom: 0.4rem;'>🏦 <u>Credit Risk Scoring & Decision Co-Pilot</u></h2>",
+    unsafe_allow_html=True,
+)
 st.info("🛡️ **Validated Decision Support** | Powered by Random Forest ('v1.0.0') :  "
         '**0.9903 ROC-AUC** & **0.9697 F1-score** . Audited via Automated Quality Gates')
 #st.caption('Interactive business interface powered by our validated Random Forest model (0.9903 ROC-AUC)')
